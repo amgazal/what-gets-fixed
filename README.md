@@ -96,10 +96,8 @@ python scripts/figures.py
 
 `src/reports.py` reads and filters the reports, `src/model.py` holds the estimates and models, and `reports/` has every number used above.
 
-## Credit
-
-Data from *GitBugs: Bug Reports for Duplicate Detection, Retrieval Augmented Generation, Triage, and More* by Avinash Patil ([arXiv 2504.09651](https://arxiv.org/abs/2504.09651)), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I filtered it and added the outcomes and features described above. The reports themselves aren't copied here.
-
 ## Credits
 
 By [Abdallah Gazal](https://amgazal.com), with help from Claude, an AI assistant.
+
+Data from *GitBugs: Bug Reports for Duplicate Detection, Retrieval Augmented Generation, Triage, and More* by Avinash Patil ([arXiv 2504.09651](https://arxiv.org/abs/2504.09651)), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I filtered it and added the outcomes and features described above. The reports themselves aren't copied here.
