@@ -1,0 +1,13 @@
+{
+  "steps": "^\\s*(?:\\d{1,2}\\s?[.)]|step \\d|[-*]\\s)\\s*\\S.*(?:\\n+\\s*(?:\\d{1,2}\\s?[.)]|step \\d|[-*]\\s)\\s*\\S)",
+  "started": "regression|used to (?:work|be)|worked (?:fine |well |perfectly |correctly )?(?:in|on|until|before|with) (?:the )?(?:previous|earlier|older|version|firefox|thunderbird|v?\\d)|(?:since|after) (?:the |i |my |an? )?(?:last |latest |recent |new |newest )?(?:updat|upgrad|version)|previous version|(?:was|did) (?:working|not happen) (?:in|before)",
+  "example": "https?://",
+  "error": "error (?:message|code)|error:|says? [\\\"'“]|message [\\\"'“:]|exception|ns_error|sec_error|ssl_error|crash report|bp-[0-9a-f]{8}",
+  "picture": "screen ?shot|attached|attachment|screen ?cast|(?:see|a|the) video|imgur",
+  "comparison": "(?:in|on|with|using) (?:google )?(?:chrome|chromium|safari|edge|opera|outlook|brave)\\b",
+  "tried": "safe mode(?!:)|troubleshoot(?:ing)? mode|(?:new|clean|fresh|another) profile|re-?install|(?:clear|delet)\\w* (?:the |my )?(?:cache|cookies)|disabl\\w+ (?:all )?(?:my |the )?(?:add|ext)|without (?:any )?(?:add-?on|extension)|restart\\w* (?:the |my )?(?:computer|pc|laptop|machine|phone|firefox|thunderbird|browser)",
+  "always": "\\balways\\b|every ?time|each time|consistently",
+  "sometimes": "sometimes|random|occasional|intermittent|once in a while|from time to time|now and then",
+  "polite": "\\bplease\\b|\\bthanks?\\b|thank you|\\bsorry\\b|kindly",
+  "upset": "!!|annoying|terrible|horrible|awful|stupid|ridiculous|frustrat|useless|i hate|unacceptable"
+}
