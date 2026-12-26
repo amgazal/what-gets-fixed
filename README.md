@@ -2,19 +2,19 @@
 
 **When something breaks and you report it, does explaining it well change whether it gets fixed?**
 
-I work at a campus IT desk, where help often starts with the same struggle: explaining what went wrong. I built [Resolve](https://github.com/amgazal/Resolve), a help desk that pulls the useful details out of people one question at a time. It rests on a hunch that those details matter. This project puts the hunch to the test on 9,455 real bug reports.
+I work at a campus IT desk, where help often starts with the same struggle: explaining what went wrong. I built [Resolve](https://github.com/amgazal/Resolve), a help desk that pulls the useful details out of people one question at a time. Resolve assumes those details matter. This project checks that assumption on 9,455 real bug reports.
 
 Read the write-up and try it on your own words at **[amgazal.com/projects/what-gets-fixed](https://amgazal.com/projects/what-gets-fixed/)**.
 
 ## What I found
 
-1. **Useful details help.** Reports with none of the five details a developer needs were fixed about 9 times in 100. With two of them, it was about 13. Each one raised the odds of a fix by about 23% (95% interval 12% to 36%).
+1. **Useful details help.** Reports with none of the five details a developer needs were fixed about 9 times in 100. With two of them, it was about 13. Each additional detail went with about 23% higher odds of a fix (95% interval 12% to 36%).
 2. **Writing more doesn't.** A 30-word report did as well as a 240-word one.
-3. **What's broken matters more.** A model that knows only which details are included can barely rank new reports. One that reads every word does much better, because it can tell what the problem is about.
+3. **What's broken matters more.** A model that knows a report's details, habits and length can barely rank new ones. One that reads every word does much better, because it can tell what the problem is about.
 
 ![Fix rates by number of useful details and by length](figures/essentials_and_length.png)
 
-So the hunch holds, and the effect is modest. Asking good questions is worth it, and it won't rescue a problem nobody is working on.
+So the assumption holds, and the effect is modest. Asking good questions is worth it, and it won't rescue a problem nobody is working on.
 
 ## The data
 
@@ -43,14 +43,14 @@ About one in ten of these was fixed within a year.
 
 ![How well each model ranks reports it has never seen](figures/forecasts.png)
 
-| Model | 2022 | 2023 to March 2024 |
+| What the model could see | 2022 | 2023 to March 2024 |
 | --- | ---: | ---: |
-| Length only | 0.50 | 0.49 |
-| Which details it includes (logistic regression) | 0.53 | 0.55 |
+| Length | 0.50 | 0.49 |
+| Length, the five details and six other habits (logistic regression) | 0.53 | 0.55 |
 | The same (random forest) | 0.56 | 0.54 |
-| Every word (logistic regression on TF-IDF) | **0.71** | **0.67** |
+| Every word (logistic regression on TF-IDF), without the rows above | **0.71** | **0.67** |
 
-Scores are ROC AUC, where 0.5 is a coin flip and 1 is perfect. The random forest did no better than the simple model, so I kept the simple one.
+Every model also knows the product and operating system, which on their own score 0.48 in both periods. Scores are ROC AUC, where 0.5 is a coin flip and 1 is perfect. The random forest did no better than the simple model, so I kept the simple one.
 
 ## Two ways this nearly fooled me
 
@@ -59,7 +59,7 @@ Scores are ROC AUC, where 0.5 is a coin flip and 1 is perfect. The random forest
 
 ## Does the answer survive other choices?
 
-The increase in the odds of a fix for each extra detail:
+How much higher the odds of a fix are for each additional detail:
 
 | | |
 | --- | ---: |

@@ -36,7 +36,7 @@ def main():
 
     scores = pd.read_csv(ROOT / "reports/forecasts.csv")
     show = ["Length only", "The checklist", "Every word"]
-    names = ["How long it is", "What it includes", "Every word in it"]
+    names = ["Its length", "Length, details\nand habits", "Every word in it"]
     fig, axis = plt.subplots(figsize=(8.5, 3.2))
     for shift, (year, group), color in zip((-.14, .14), scores.groupby("tested_on"), (BLUE, "#8a6410")):
         g = group.set_index("model").loc[show]
